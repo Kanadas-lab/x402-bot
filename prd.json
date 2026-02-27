@@ -104,7 +104,7 @@
         "Under 200 lines",
         "Committed to git"
       ],
-      "passes": false
+      "passes": true
     },
     {
       "id": "S8",
@@ -119,7 +119,7 @@
         "Final commit with tag v0.1.0",
         "Summary of all completed work written to progress.txt"
       ],
-      "passes": false
+      "passes": true
     }
   ]
 }
