@@ -45,7 +45,7 @@
         "Passes: python -m pytest tests/test_core.py",
         "Committed to git"
       ],
-      "passes": false
+      "passes": true
     },
     {
       "id": "S4",
