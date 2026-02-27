@@ -60,7 +60,7 @@
         "Includes docstring with usage example",
         "Committed to git"
       ],
-      "passes": false
+      "passes": true
     },
     {
       "id": "S5",
