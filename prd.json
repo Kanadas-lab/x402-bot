@@ -29,7 +29,7 @@
         "Concise, under 300 lines, AI-readable format",
         "Committed to git"
       ],
-      "passes": false
+      "passes": true
     },
     {
       "id": "S3",
