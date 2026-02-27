@@ -76,7 +76,7 @@
         "README section in file header explaining setup",
         "Committed to git"
       ],
-      "passes": false
+      "passes": true
     },
     {
       "id": "S6",
@@ -90,7 +90,7 @@
         "Output file is valid Python syntax",
         "Committed to git"
       ],
-      "passes": false
+      "passes": true
     },
     {
       "id": "S7",
