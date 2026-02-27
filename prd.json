@@ -1,0 +1,125 @@
+{
+  "projectName": "x402-bot-skill",
+  "branchName": "feat/x402-bot-skill-v1",
+  "description": "OpenClaw agent skill + Python package for bot X402 payment integration",
+  "userStories": [
+    {
+      "id": "S1",
+      "priority": 1,
+      "title": "Project structure & package scaffold",
+      "description": "Set up the full directory structure for both the OpenClaw skill and the Python package. Initialize pyproject.toml, create all required folders.",
+      "acceptanceCriteria": [
+        "Directory structure matches skill anatomy: SKILL.md, references/, assets/templates/, scripts/",
+        "Python package structure: x402_bot/__init__.py, x402_bot/core.py, x402_bot/telegram.py",
+        "pyproject.toml with correct metadata, dependencies (httpx, python-telegram-bot)",
+        "progress.txt created and initialized",
+        "All changes committed to git"
+      ],
+      "passes": false
+    },
+    {
+      "id": "S2",
+      "priority": 2,
+      "title": "X402 protocol reference doc",
+      "description": "Write references/x402-protocol.md with all key concepts: flow diagram (text), roles (client/facilitator/resource server), 402 response format, payment payload format, Base network USDC details.",
+      "acceptanceCriteria": [
+        "references/x402-protocol.md covers: what X402 is, the 3 roles, step-by-step flow",
+        "Includes 402 response JSON schema example",
+        "Includes payment verification flow",
+        "Concise, under 300 lines, AI-readable format",
+        "Committed to git"
+      ],
+      "passes": false
+    },
+    {
+      "id": "S3",
+      "priority": 3,
+      "title": "Core Python library: x402_bot/core.py",
+      "description": "Implement the core X402 payment verification logic. Functions: verify_payment(payment_header, expected_amount, network) -> bool. Async HTTP call to Coinbase facilitator. Handle errors gracefully.",
+      "acceptanceCriteria": [
+        "x402_bot/core.py implements verify_payment() using httpx async",
+        "Calls Coinbase facilitator at https://x402.org/facilitator/verify",
+        "Returns True if payment valid, False otherwise",
+        "X402Config dataclass with fields: price_usdc, network, facilitator_url, description",
+        "Unit test in tests/test_core.py with mock httpx responses",
+        "Passes: python -m pytest tests/test_core.py",
+        "Committed to git"
+      ],
+      "passes": false
+    },
+    {
+      "id": "S4",
+      "priority": 4,
+      "title": "Telegram integration: x402_bot/telegram.py",
+      "description": "Implement @x402_required decorator for python-telegram-bot. When user triggers a gated command without valid payment header, bot replies with payment instructions (wallet address, amount, network).",
+      "acceptanceCriteria": [
+        "x402_bot/telegram.py has x402_required(config: X402Config) decorator",
+        "Decorator checks X-Payment header in Telegram webhook context (or simulated context)",
+        "If no payment: sends inline keyboard message with wallet, amount, network info",
+        "If valid payment: calls original handler function",
+        "Includes docstring with usage example",
+        "Committed to git"
+      ],
+      "passes": false
+    },
+    {
+      "id": "S5",
+      "priority": 5,
+      "title": "Telegram bot template",
+      "description": "Create assets/templates/telegram-bot-template.py — a complete, runnable Telegram bot that gates /premium command behind X402 payment. Ready to copy-paste and run.",
+      "acceptanceCriteria": [
+        "assets/templates/telegram-bot-template.py is a complete working bot",
+        "Has /start (free), /premium (gated by X402)",
+        "On /premium without payment: shows payment instructions with wallet address",
+        "Bot token and X402 config loaded from environment variables",
+        "Inline comments explaining each X402 step",
+        "README section in file header explaining setup",
+        "Committed to git"
+      ],
+      "passes": false
+    },
+    {
+      "id": "S6",
+      "priority": 6,
+      "title": "Scaffold script: scripts/scaffold.py",
+      "description": "CLI script that generates X402-enabled bot code. Usage: python scripts/scaffold.py --type telegram --price 0.01 --network base --output my_bot.py",
+      "acceptanceCriteria": [
+        "scripts/scaffold.py accepts --type (telegram/agent), --price (float USDC), --network (base/solana), --output (filename)",
+        "Generates complete runnable bot file from template",
+        "Script runs without errors",
+        "Output file is valid Python syntax",
+        "Committed to git"
+      ],
+      "passes": false
+    },
+    {
+      "id": "S7",
+      "priority": 7,
+      "title": "SKILL.md — OpenClaw skill definition",
+      "description": "Write the SKILL.md that defines the OpenClaw skill. Must have proper YAML frontmatter, clear description for triggering, and concise workflow instructions referencing the resource files.",
+      "acceptanceCriteria": [
+        "SKILL.md has valid YAML frontmatter with name and description",
+        "Description clearly states when to trigger this skill (bot + X402 + payments keywords)",
+        "Body explains: how to use scaffold script, when to read references/x402-protocol.md, available templates",
+        "Under 200 lines",
+        "Committed to git"
+      ],
+      "passes": false
+    },
+    {
+      "id": "S8",
+      "priority": 8,
+      "title": "Package and validate skill file",
+      "description": "Run the OpenClaw skill packaging process to produce x402-bot.skill distributable file. Validate it loads correctly.",
+      "acceptanceCriteria": [
+        "pyproject.toml is complete and valid",
+        "All Python files have no syntax errors (python -m py_compile)",
+        "Skill directory structure is valid per OpenClaw spec",
+        "SKILL.md frontmatter passes validation",
+        "Final commit with tag v0.1.0",
+        "Summary of all completed work written to progress.txt"
+      ],
+      "passes": false
+    }
+  ]
+}

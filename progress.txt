@@ -1,0 +1,29 @@
+# Ralph Loop Progress Log
+# Project: x402-bot-skill
+# Started: 2026-02-27
+
+## Context
+- OpenClaw skill + Python package for X402 bot payments
+- Target: Telegram/Discord/AI agent developers
+- No money held by us — pure tooling/SDK
+- Coinbase Facilitator at https://x402.org/facilitator
+- Base network, USDC stablecoin
+
+## Key Decisions
+- Python package name: x402-bot (PyPI)
+- Skill name: x402-bot (OpenClaw)
+- Decorator-based API: @x402_required(config)
+- Start with Telegram, expand to Discord in v2
+- MIT license, fully open source
+
+## Stack
+- Python 3.10+
+- httpx for async HTTP (X402 verification)
+- python-telegram-bot>=20.0 (async)
+- pytest for tests
+
+## Gotchas
+- Coinbase facilitator endpoint: verify payment via POST to facilitator URL
+- X402 payment info comes in X-Payment header (base64 encoded JSON)
+- Each story must be small enough for one context window
+- Always run python -m py_compile on generated files before committing
