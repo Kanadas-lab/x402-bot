@@ -27,3 +27,10 @@
 - X402 payment info comes in X-Payment header (base64 encoded JSON)
 - Each story must be small enough for one context window
 - Always run python -m py_compile on generated files before committing
+
+## Iteration 1 — S1: Project structure & package scaffold (COMPLETE)
+- venv at .venv, use .venv/bin/python for all commands
+- pytest + pytest-asyncio installed in venv
+- All Python syntax valid, 2 tests passing
+- Key pattern: x402_bot/ is the package, skills/ dirs come later
+- .gitignore should exclude .venv/
